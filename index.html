@@ -753,7 +753,7 @@
                             </button>
                         </div>
 
-                                                                                            
+                                                                
 
                         <!-- LinkedIn -->
                         <div class="flex items-center gap-3.5 p-5 rounded-2xl bg-white dark:bg-espresso-card border border-hairline-light dark:border-hairline-dark">
@@ -1041,7 +1041,7 @@
         });
 
         // -------------------------------
-        // Contact Form Validation
+        // Contact Form Validation and Local Storage
         // -------------------------------
         const contactForm = document.getElementById('contact-form');
         contactForm.addEventListener('submit', (e) => {
@@ -1060,8 +1060,21 @@
                 return;
             }
 
-            showToast(`Thank you, ${name}! Your message has been sent.`);
-            contactForm.reset();
+            try {
+                const submissions = JSON.parse(localStorage.getItem('portfolioContactSubmissions') || '[]');
+                submissions.push({
+                    name,
+                    email,
+                    message,
+                    submittedAt: new Date().toISOString()
+                });
+                localStorage.setItem('portfolioContactSubmissions', JSON.stringify(submissions));
+
+                showToast(`Thank you, ${name}! Your message was saved.`);
+                contactForm.reset();
+            } catch (error) {
+                showToast('Could not save your message in this browser', 'error');
+            }
         });
 
         // -------------------------------
