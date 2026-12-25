@@ -753,7 +753,7 @@
                             </button>
                         </div>
 
-                                                                
+                                                                                       
 
                         <!-- LinkedIn -->
                         <div class="flex items-center gap-3.5 p-5 rounded-2xl bg-white dark:bg-espresso-card border border-hairline-light dark:border-hairline-dark">
@@ -786,7 +786,12 @@
                     </div>
 
                     <!-- Contact Form -->
-                    <form id="contact-form" class="lg:col-span-7 bg-white dark:bg-espresso-card rounded-2xl p-7 sm:p-10 border border-hairline-light dark:border-hairline-dark space-y-5" novalidate>
+                    <form id="contact-form" name="portfolio-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/" class="lg:col-span-7 bg-white dark:bg-espresso-card rounded-2xl p-7 sm:p-10 border border-hairline-light dark:border-hairline-dark space-y-5" novalidate>
+                        <input type="hidden" name="form-name" value="portfolio-contact">
+                        <input type="hidden" name="subject" value="New portfolio contact form submission">
+                        <p class="hidden">
+                            <label>Do not fill: <input name="bot-field"></label>
+                        </p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
                                 <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-taupe dark:text-stone-muted mb-2">Name</label>
@@ -1041,10 +1046,10 @@
         });
 
         // -------------------------------
-        // Contact Form Validation and Local Storage
+        // Contact Form: Netlify Forms + Local Backup
         // -------------------------------
         const contactForm = document.getElementById('contact-form');
-        contactForm.addEventListener('submit', (e) => {
+        contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = document.getElementById('name').value.trim();
             const email = document.getElementById('email').value.trim();
@@ -1060,20 +1065,36 @@
                 return;
             }
 
+            const submission = {
+                name,
+                email,
+                message,
+                submittedAt: new Date().toISOString()
+            };
+
             try {
                 const submissions = JSON.parse(localStorage.getItem('portfolioContactSubmissions') || '[]');
-                submissions.push({
-                    name,
-                    email,
-                    message,
-                    submittedAt: new Date().toISOString()
-                });
+                submissions.push(submission);
                 localStorage.setItem('portfolioContactSubmissions', JSON.stringify(submissions));
+            } catch (error) {
+                // Continue even if browser storage is unavailable.
+            }
 
-                showToast(`Thank you, ${name}! Your message was saved.`);
+            const formData = new URLSearchParams(new FormData(contactForm));
+
+            try {
+                const response = await fetch('/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: formData.toString()
+                });
+
+                if (!response.ok) throw new Error(`Netlify form submission failed: ${response.status}`);
+
+                showToast(`Thank you, ${name}! Your message was submitted.`);
                 contactForm.reset();
             } catch (error) {
-                showToast('Could not save your message in this browser', 'error');
+                showToast('Your message was saved locally, but live form delivery failed.', 'error');
             }
         });
 
