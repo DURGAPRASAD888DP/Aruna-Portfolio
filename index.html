@@ -6,6 +6,7 @@
     <title>Kalidindi Aruna | Computer Science Undergraduate &amp; Developer</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -578,8 +579,8 @@
         <!-- 9. Resume Section (View Mode) -->
         <!--
             DEPLOYMENT NOTE FOR NETLIFY:
-            Place your PDF file named "Kalidindi_Aruna_Resume.pdf" in the same folder as index.html
-            so visitors see it automatically in view mode when your site is deployed to Netlify.
+            Keep the PDF file named "Aruna_K_Resume.pdf" in the same folder as index.html
+            so visitors see it automatically in view mode when your site is deployed.
         -->
         <section id="resume" class="py-16 sm:py-24 bg-ivory-soft dark:bg-[#171412] border-y border-hairline-light dark:border-hairline-dark">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -588,7 +589,7 @@
                         <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep dark:text-gold-luminous mb-2">Curriculum Vitae</p>
                         <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-espresso dark:text-[#F5F1EB]">Resume</h2>
                         <p id="resume-filename" class="mt-2 text-sm text-taupe dark:text-stone-muted">
-                            Viewing: <span class="font-medium text-espresso dark:text-[#F5F1EB]">Kalidindi_Aruna_Resume.pdf</span>
+                            Viewing: <span class="font-medium text-espresso dark:text-[#F5F1EB]">Aruna_K_Resume.pdf</span>
                         </p>
                     </div>
 
@@ -596,7 +597,7 @@
                     <div class="flex flex-wrap items-center gap-3">
                         <a
                             id="resume-open-btn"
-                            href="Kalidindi_Aruna_Resume.pdf"
+                            href="Aruna_K_Resume.pdf"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white dark:bg-espresso-card border border-hairline-light dark:border-hairline-dark hover:border-gold dark:hover:border-gold-luminous text-espresso dark:text-[#F5F1EB] text-sm font-medium transition-all"
@@ -609,8 +610,8 @@
 
                         <a
                             id="resume-download-btn"
-                            href="Kalidindi_Aruna_Resume.pdf"
-                            download="Kalidindi_Aruna_Resume.pdf"
+                            href="Aruna_K_Resume.pdf"
+                            download="Aruna_K_Resume.pdf"
                             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-espresso dark:bg-gold-luminous text-white dark:text-espresso-dark text-sm font-medium hover:bg-gold-deep dark:hover:bg-gold-soft transition-all shadow-sm"
                         >
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
@@ -646,17 +647,16 @@
                     </div>
 
                     <!-- Embedded PDF Viewer -->
-                    <div id="pdf-viewer-wrap" class="w-full h-[540px] sm:h-[680px] bg-[#F5F2EC] dark:bg-[#141210]">
-                        <iframe
-                            id="resume-iframe"
-                            src="Kalidindi_Aruna_Resume.pdf#view=FitH"
-                            title="Kalidindi Aruna Resume PDF Viewer"
-                            class="w-full h-full border-0"
-                        ></iframe>
+                    <div id="pdf-viewer-wrap" class="w-full h-[540px] sm:h-[680px] overflow-auto bg-[#F5F2EC] dark:bg-[#141210]">
+                        <div id="pdf-pages" class="flex flex-col items-center gap-4 p-4 sm:p-6"></div>
+                        <div id="pdf-loading" class="h-full flex flex-col items-center justify-center text-sm text-taupe dark:text-stone-muted">
+                            <span class="w-8 h-8 mb-3 rounded-full border-2 border-gold/30 border-t-gold animate-spin"></span>
+                            Loading resume preview…
+                        </div>
                     </div>
 
                     <!-- Graceful Structured Resume Summary Fallback / Toggle View -->
-                    <div id="resume-summary-panel" class="p-6 sm:p-10 bg-white dark:bg-espresso-card border-t border-hairline-light dark:border-hairline-dark">
+                    <div id="resume-summary-panel" class="hidden p-6 sm:p-10 bg-white dark:bg-espresso-card border-t border-hairline-light dark:border-hairline-dark">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-hairline-light dark:border-hairline-dark">
                             <div>
                                 <h3 class="text-2xl font-semibold text-espresso dark:text-[#F5F1EB]">Kalidindi Aruna</h3>
@@ -738,7 +738,6 @@
                                 <div class="p-2.5 rounded-full bg-gold/10 dark:bg-gold-luminous/10 text-gold-deep dark:text-gold-luminous shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                                    </svg>
                                 </div>
                                 <div>
                                     <p class="text-xs text-taupe dark:text-stone-muted">Phone</p>
@@ -753,6 +752,8 @@
                                 </svg>
                             </button>
                         </div>
+
+                                                                                            
 
                         <!-- LinkedIn -->
                         <div class="flex items-center gap-3.5 p-5 rounded-2xl bg-white dark:bg-espresso-card border border-hairline-light dark:border-hairline-dark">
@@ -917,41 +918,58 @@
         }
 
         // -------------------------------
-        // Resume PDF Local Preview (View Mode)
+        // Resume PDF Preview with PDF.js
         // -------------------------------
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
         const resumeUpload = document.getElementById('resume-upload');
-        const resumeIframe = document.getElementById('resume-iframe');
         const resumeOpenBtn = document.getElementById('resume-open-btn');
         const resumeDownloadBtn = document.getElementById('resume-download-btn');
         const resumeFilename = document.getElementById('resume-filename');
         const toggleSummaryBtn = document.getElementById('toggle-summary-btn');
         const resumeSummaryPanel = document.getElementById('resume-summary-panel');
+        const pdfPages = document.getElementById('pdf-pages');
+        const pdfLoading = document.getElementById('pdf-loading');
         let activeResumeBlobUrl = null;
 
-        resumeUpload.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-                showToast('Please select a valid PDF file', 'error');
-                return;
-            }
-            if (activeResumeBlobUrl) {
-                URL.revokeObjectURL(activeResumeBlobUrl);
-            }
-            activeResumeBlobUrl = URL.createObjectURL(file);
-            resumeIframe.src = `${activeResumeBlobUrl}#view=FitH`;
-            resumeOpenBtn.href = activeResumeBlobUrl;
-            resumeDownloadBtn.href = activeResumeBlobUrl;
-            resumeDownloadBtn.setAttribute('download', file.name);
-            resumeFilename.innerHTML = `Viewing: <span class="font-medium text-espresso dark:text-[#F5F1EB]">${file.name}</span>`;
-            showToast(`Loaded "${file.name}" in view mode`);
-            resumeUpload.value = '';
-        });
+        async function renderResumePdf(url) {
+            pdfLoading.classList.remove('hidden');
+            pdfPages.innerHTML = '';
 
-        toggleSummaryBtn.addEventListener('click', () => {
-            const isHidden = resumeSummaryPanel.classList.toggle('hidden');
-            toggleSummaryBtn.textContent = isHidden ? 'Show Structured Summary' : 'Hide Structured Summary';
-        });
+            try {
+                const pdf = await pdfjsLib.getDocument(url).promise;
+                const viewerWidth = document.getElementById('pdf-viewer-wrap').clientWidth;
+
+                for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+                    const page = await pdf.getPage(pageNumber);
+                    const baseViewport = page.getViewport({ scale: 1 });
+                    const scale = Math.min((viewerWidth - 48) / baseViewport.width, 1.5);
+                    const viewport = page.getViewport({ scale });
+                    const canvas = document.createElement('canvas');
+                    const context = canvas.getContext('2d');
+
+                    canvas.width = Math.ceil(viewport.width * window.devicePixelRatio);
+                    canvas.height = Math.ceil(viewport.height * window.devicePixelRatio);
+                    canvas.style.width = `${Math.ceil(viewport.width)}px`;
+                    canvas.style.height = `${Math.ceil(viewport.height)}px`;
+                    canvas.className = 'max-w-full shadow-lg bg-white';
+                    context.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+
+                    pdfPages.appendChild(canvas);
+                    await page.render({ canvasContext: context, viewport }).promise;
+                }
+
+                pdfLoading.classList.add('hidden');
+            } catch (error) {
+                pdfLoading.innerHTML = `
+                    <div class="flex flex-col items-center text-center px-6">
+                        <p class="font-medium text-espresso dark:text-[#F5F1EB]">The PDF preview could not be loaded.</p>
+                        <p class="mt-2">Use “Open in Full View” or “Download Resume” above.</p>
+                    </div>`;
+            }
+        }
+
+        renderResumePdf('Aruna_K_Resume.pdf');
 
         // -------------------------------
         // Active Navigation Highlight on Scroll
@@ -1044,6 +1062,35 @@
 
             showToast(`Thank you, ${name}! Your message has been sent.`);
             contactForm.reset();
+        });
+
+        // -------------------------------
+        // Resume PDF Preview with Upload and Summary Toggle
+        // -------------------------------
+        resumeUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                showToast('Please select a valid PDF file', 'error');
+                return;
+            }
+
+            if (activeResumeBlobUrl) URL.revokeObjectURL(activeResumeBlobUrl);
+            activeResumeBlobUrl = URL.createObjectURL(file);
+
+            renderResumePdf(activeResumeBlobUrl);
+            resumeOpenBtn.href = activeResumeBlobUrl;
+            resumeDownloadBtn.href = activeResumeBlobUrl;
+            resumeDownloadBtn.setAttribute('download', file.name);
+            resumeFilename.innerHTML = `Viewing: <span class="font-medium text-espresso dark:text-[#F5F1EB]">${file.name}</span>`;
+            showToast(`Loaded "${file.name}" in view mode`);
+            resumeUpload.value = '';
+        });
+
+        toggleSummaryBtn.addEventListener('click', () => {
+            const isHidden = resumeSummaryPanel.classList.toggle('hidden');
+            toggleSummaryBtn.textContent = isHidden ? 'Show Structured Summary' : 'Hide Structured Summary';
         });
     </script>
 </body>
